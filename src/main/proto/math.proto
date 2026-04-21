@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package math;
+
+option java_package = "com.grpc.math";
+option java_multiple_files = true;
+
+
+message PowerRequest {
+  int32 number = 1;
+  int32 power = 2;
+}
+
+message PowerResponse {
+  int32 power_result = 1;
+}
+
+
+service MathService {
+  rpc Power(PowerRequest) returns (PowerResponse) {};
+}
